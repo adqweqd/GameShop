@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Services\Portal\Dal\GameShop.Portal.Dal.Persistence\GameShop.Portal.Dal.Persistence.csproj" />
+      <ProjectReference Include="..\..\GameShop.Dal.Common\GameShop.Dal.Common.csproj" />
+      <ProjectReference Include="..\GameShop.Users.Contracts\GameShop.Users.Contracts.csproj" />
+      <ProjectReference Include="..\GameShop.Users.SharedContracts\GameShop.Users.SharedContracts.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Hangfire.Core" Version="1.8.22" />
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+    </ItemGroup>
+
+</Project>

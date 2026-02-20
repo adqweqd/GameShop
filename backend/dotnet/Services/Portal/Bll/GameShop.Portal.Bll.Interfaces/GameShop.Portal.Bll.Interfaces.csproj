@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\GameShop.Portal.Contracts\GameShop.Portal.Contracts.csproj" />
+      <ProjectReference Include="..\..\GameShop.Portal.SharedContracts\GameShop.Portal.SharedContracts.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Hangfire.Core" Version="1.8.22" />
+    </ItemGroup>
+
+</Project>

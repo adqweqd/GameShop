@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\..\Shared\GameShop.Bll.Common\GameShop.Bll.Common.csproj" />
+      <ProjectReference Include="..\..\..\..\Shared\GameShop.SharedContracts.Common\GameShop.SharedContracts.Common.csproj" />
+      <ProjectReference Include="..\..\..\..\Shared\Messages\GameShop.Messages.Bll\GameShop.Messages.Bll.csproj" />
+      <ProjectReference Include="..\..\Dal\GameShop.Portal.Dal.Interfaces\GameShop.Portal.Dal.Interfaces.csproj" />
+      <ProjectReference Include="..\GameShop.Portal.Bll.Interfaces\GameShop.Portal.Bll.Interfaces.csproj" />
+    </ItemGroup>
+
+</Project>

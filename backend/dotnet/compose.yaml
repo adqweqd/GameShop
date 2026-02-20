@@ -1,0 +1,7 @@
+﻿services:
+  gameshop.portal.webapi:
+    image: gameshop.portal.webapi
+    build:
+      context: .
+      dockerfile: GameShop.Portal.WebApi/Dockerfile
+

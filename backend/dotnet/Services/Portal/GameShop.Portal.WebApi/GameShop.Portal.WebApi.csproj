@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NSwag.AspNetCore" Version="14.4.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Content Update="appsettings.Compose.json">
+        <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+      </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Shared\Messages\GameShop.Messages.Common\GameShop.Messages.Common.csproj" />
+      <ProjectReference Include="..\..\..\Shared\Users\GameShop.Users.Common\GameShop.Users.Common.csproj" />
+      <ProjectReference Include="..\Bll\GameShop.Portal.Bll.Implementation\GameShop.Portal.Bll.Implementation.csproj" />
+      <ProjectReference Include="..\Dal\GameShop.Portal.Dal.Implementation\GameShop.Portal.Dal.Implementation.csproj" />
+    </ItemGroup>
+
+</Project>

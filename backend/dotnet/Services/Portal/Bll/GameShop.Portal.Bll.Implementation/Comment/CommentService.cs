@@ -43,9 +43,9 @@ public class CommentService : ICommentService
     
     public async Task<PaginatedList<CommentDto>> GetCommentsAsync(GetCommentsRequest request)
     {
-        var pagedData = await _commentProvider.GetCommentsAsync(request);
+        var paged = await _commentProvider.GetCommentsAsync(request);
         
-        return _mapper.Map<PaginatedList<CommentDto>>(pagedData);
+        return _mapper.Map<PaginatedList<CommentDto>>(paged);
     }
     
     
@@ -72,7 +72,10 @@ public class CommentService : ICommentService
     public async Task<CommentDto> UpdateAsync(int id, UpdateCommentRequest request)
     {
         var entity = await _commentProvider.GetAsync(id, EntityTrackingType.NoTracking);
-        if (entity is null) throw new EntityNotFoundException();
+        if (entity is null)
+        {
+            throw new EntityNotFoundException();
+        }
         
         if (entity.UserId != _userContext.UserId)
         {
@@ -83,7 +86,6 @@ public class CommentService : ICommentService
         entity.IsEdited = true;
         entity.UpdatedDt = DateTimeOffset.UtcNow;
         
-
         var updated = await _commentProvider.UpdateAsync(entity);
 
         await PublishMessageAsync(updated.Id, updated.GameId, EntityActionType.Updated);
@@ -98,7 +100,10 @@ public class CommentService : ICommentService
         await _uow.ExecuteAsync(async () =>
         {
             var comment = await _commentProvider.GetAsync(request.CommentId, EntityTrackingType.Tracking);
-            if (comment is null) throw new EntityNotFoundException();
+            if (comment is null)
+            {
+                throw new EntityNotFoundException();
+            }
             
             if (comment.UserId == userId)
                 throw new InvalidOperationException("Нельзя голосовать за свой комментарий");

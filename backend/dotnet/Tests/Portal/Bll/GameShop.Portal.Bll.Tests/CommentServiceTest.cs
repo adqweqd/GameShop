@@ -393,67 +393,67 @@ public class CommentServiceTests
     }
     
     
-   [Fact]
-public async Task GetCommentsAsync_ValidRequest_ReturnPaginatedList()
-{
-    // Arrange
-    var request = new GetCommentsRequest(
-        GameId: 1,
-        ParentId: null,
-        SortBy: CommentSortBy.CreatedDt, 
-        SortMode: OrderByMode.Desc,
-        Take: 10,
-        Skip: 0
-    );
-
-    var comments = new List<Comment> 
-    { 
-        new Comment { Id = 1, Message = "Первый комментарий", GameId = 1 },
-        new Comment { Id = 2, Message = "Второй комментарий", GameId = 1 }
-    };
+    [Fact]
+    public async Task GetCommentsAsync_ValidRequest_ReturnPaginatedList()
+    {
+        // Arrange
+        var request = new GetCommentsRequest(
+            GameId: 1,
+            ParentId: null,
+            SortBy: CommentSortBy.CreatedDt, 
+            SortMode: OrderByMode.Desc,
+            Take: 10,
+            Skip: 0
+        );
     
-    var pagedDataFromDal = new PaginatedList<Comment>(
-        Items: comments,
-        Take: request.Take,
-        Skip: request.Skip,
-        TotalCount: 2
-    );
+        var comments = new List<Comment> 
+        { 
+            new Comment { Id = 1, Message = "Первый комментарий", GameId = 1 },
+            new Comment { Id = 2, Message = "Второй комментарий", GameId = 1 }
+        };
+        
+        var pagedDataFromDal = new PaginatedList<Comment>(
+            Items: comments,
+            Take: request.Take,
+            Skip: request.Skip,
+            TotalCount: 2
+        );
+        
+        var expectedDtoItems = comments.Select(c => new CommentDto(
+            Id: c.Id,
+            GameId: c.GameId,
+            UserId: Guid.NewGuid(),
+            UserName: "TestUser",
+            UserAvatarUrl: "",
+            Message: c.Message,
+            LikesCount: 0,
+            DislikesCount: 0,
+            IsEdited: false,
+            CreatedDt: DateTimeOffset.UtcNow,
+            UpdatedDt: null,
+            RepliesCount: 0
+        )).ToList();
     
-    var expectedDtoItems = comments.Select(c => new CommentDto(
-        Id: c.Id,
-        GameId: c.GameId,
-        UserId: Guid.NewGuid(),
-        UserName: "TestUser",
-        UserAvatarUrl: "",
-        Message: c.Message,
-        LikesCount: 0,
-        DislikesCount: 0,
-        IsEdited: false,
-        CreatedDt: DateTimeOffset.UtcNow,
-        UpdatedDt: null,
-        RepliesCount: 0
-    )).ToList();
-
-    var pagedDtoResult = new PaginatedList<CommentDto>(
-        Items: expectedDtoItems,
-        Take: request.Take,
-        Skip: request.Skip,
-        TotalCount: 2
-    );
-
-   
-    _commentProviderMock.Setup(x => x.GetCommentsAsync(request))
-        .ReturnsAsync(pagedDataFromDal);
-    _mapperMock.Setup(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal))
-        .Returns(pagedDtoResult);
-
-    // Act
-    var result = await _service.GetCommentsAsync(request);
-
-    // Assert
-    Assert.NotNull(result);
+        var pagedDtoResult = new PaginatedList<CommentDto>(
+            Items: expectedDtoItems,
+            Take: request.Take,
+            Skip: request.Skip,
+            TotalCount: 2
+        );
     
-    _commentProviderMock.Verify(x => x.GetCommentsAsync(request), Times.Once);
-    _mapperMock.Verify(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal), Times.Once);
-}
+       
+        _commentProviderMock.Setup(x => x.GetCommentsAsync(request))
+            .ReturnsAsync(pagedDataFromDal);
+        _mapperMock.Setup(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal))
+            .Returns(pagedDtoResult);
+    
+        // Act
+        var result = await _service.GetCommentsAsync(request);
+    
+        // Assert
+        Assert.NotNull(result);
+        
+        _commentProviderMock.Verify(x => x.GetCommentsAsync(request), Times.Once);
+        _mapperMock.Verify(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal), Times.Once);
+    }
 }

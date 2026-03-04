@@ -454,8 +454,6 @@ public async Task GetCommentsAsync_ValidRequest_ReturnPaginatedList()
     Assert.NotNull(result);
     
     _commentProviderMock.Verify(x => x.GetCommentsAsync(request), Times.Once);
-    _mapperMock.Verify(x => x.Map<PaginatedList<CommentDto>>(It.IsAny<PaginatedList<Comment>>()), Times.Once);
+    _mapperMock.Verify(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal), Times.Once);
 }
-    
-    
 }

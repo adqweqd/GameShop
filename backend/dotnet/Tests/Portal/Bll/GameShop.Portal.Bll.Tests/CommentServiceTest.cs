@@ -143,8 +143,7 @@ public class CommentServiceTests
 
        _messageServiceMock.Verify(p => p.Publish(It.IsAny<CommentChangedMessage>()), Times.Once);
     }
-
-
+    
     [Fact]
     public async Task VoteAsync_VoteIsNull_AddNewVote()
     {
@@ -392,7 +391,6 @@ public class CommentServiceTests
         Assert.NotNull(result);
     }
     
-    
     [Fact]
     public async Task GetCommentsAsync_ValidRequest_ReturnPaginatedList()
     {
@@ -440,8 +438,7 @@ public class CommentServiceTests
             Skip: request.Skip,
             TotalCount: 2
         );
-    
-       
+        
         _commentProviderMock.Setup(x => x.GetCommentsAsync(request))
             .ReturnsAsync(pagedDataFromDal);
         _mapperMock.Setup(x => x.Map<PaginatedList<CommentDto>>(pagedDataFromDal))

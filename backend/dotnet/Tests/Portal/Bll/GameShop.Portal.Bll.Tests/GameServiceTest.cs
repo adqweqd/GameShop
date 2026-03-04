@@ -30,14 +30,11 @@ public class GameServiceTest
 
         _gameService = new GameService(
             _gameProvider.Object,
-            _mapperMock.Object,
-            _genreProvider.Object);
+            _mapperMock.Object, 
+            _genreProvider.Object
+        );
     }
-
-
-
-
-
+    
     [Fact]
     public async Task GetCatalogAsync_ValidRequest_ReturnsPaginatedList()
     {
